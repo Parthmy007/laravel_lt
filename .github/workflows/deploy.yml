@@ -48,7 +48,7 @@ jobs:
                     !./.git/
                     !./.github/
                     !./.env
-                  include-hidden-files: true
+                include-hidden-files: true
     
     test:
         name: Run Laravel Tests
