@@ -37,7 +37,11 @@ jobs:
               run: |
                 cp .env.example .env
                 php artisan key:generate
-                php artisan --version
-            
+                php artisan --version            
+    
+    test:
+        runs-on: ubuntu-latest
+        needs: build
+        steps:
             - name: Run Tests
               run: php artisan test
