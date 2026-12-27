@@ -47,6 +47,8 @@ jobs:
                     ./
                     !./.git/
                     !./.github/
+                    !./.env
+                  include-hidden-files: true
     
     test:
         name: Run Laravel Tests
@@ -60,6 +62,7 @@ jobs:
             
             - name: Check Laravel Application
               run: |
+                cp .env.example .env
                 php artisan key:generate
                 php artisan --version
 
