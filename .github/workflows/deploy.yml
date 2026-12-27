@@ -36,6 +36,7 @@ jobs:
             - name: Check Laravel Application
               run: |
                 php artisan --version
+                php artisan key:generate --show
                 cp .env.example  .env
             
             - name: Run Tests
