@@ -5,7 +5,7 @@ on:
         branches:
             - main
 jobs:
-    deploy:
+    build:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout code
@@ -34,7 +34,9 @@ jobs:
               run: composer install --no-dev --optimize-autoloader
 
             - name: Check Laravel Application
-              run: php artisan --version
+              run: |
+                php artisan --version
+                cp .env.example  .env
             
             - name: Run Tests
               run: php artisan test
